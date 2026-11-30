@@ -76,6 +76,38 @@ body[data-page] .header-actions .button.ghost {
     0 12px 22px rgba(110, 84, 60, 0.14) !important;
 }
 
+/* Give desktop destinations room while reserving space for longer translations. */
+@media (min-width: 1181px) {
+  body[data-page] .site-header {
+    padding-inline: 16px !important;
+  }
+
+  body[data-page] .site-nav {
+    gap: 28px !important;
+  }
+
+  html:lang(fr) body[data-page] .site-nav {
+    gap: 22px !important;
+  }
+
+  html:lang(ru) body[data-page] .site-nav,
+  html:lang(uk) body[data-page] .site-nav {
+    gap: 14px !important;
+  }
+
+  body[data-page] .header-actions {
+    gap: 12px !important;
+  }
+
+  body[data-page] .lang-switch {
+    padding-inline: 12px !important;
+  }
+
+  body[data-page] .header-actions .button {
+    padding-inline: 14px !important;
+  }
+}
+
 @media (min-width: 721px) {
   body[data-page="parallelConcurrentComposable"] .pcc-page {
     padding-top: clamp(42px, 4.6vw, 64px) !important;
