@@ -1,7 +1,7 @@
 {
   "language": "vi",
   "target": "Vietnamese, polished native Vietnamese product/protocol copy",
-  "updatedAt": "2026-11-03T08:28:03.607Z",
+  "updatedAt": "2026-12-11T19:20:03.519Z",
   "entries": {
     "aluxVsOthers.article.closingText": {
       "source": "In short, ALUX does not force every workflow into a short transaction. It makes long transactions that cross blocks and connect to Web 2 replayable today, while cross-shard and broader cross-runtime composition remain part of the architecture and roadmap.",
@@ -646,10 +646,10 @@
     "aluxVsOthers.metaTitle": {
       "source": "ALUX VS Others | ALUX Network",
       "sourceHash": "eb82dfd125f5617dca5a16f49e339710fa97474d082873094459618164642689",
-      "text": "ALUX SO VỚI CÁC NỀN TẢNG KHÁC | ALUX Network",
+      "text": "ALUX so với các nền tảng khác | ALUX Network",
       "status": "ai-reviewed",
-      "reviewedAt": "2026-11-03T08:28:03.607Z",
-      "reviewerNotes": "Full English-source comparison and independent AI adjudication; bounded semantic/grammar correction. No human-native review claimed."
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for localized phrasing and consistency with corresponding heading or navigation."
     },
     "aluxVsOthers.problem.bullets.0": {
       "source": "Blockchains are essentially state transition machines.",
@@ -882,6 +882,86 @@
       "status": "ai-reviewed",
       "reviewedAt": "2026-10-22T17:14:22.395Z",
       "reviewerNotes": "AI translation and second-pass source review; HTML, code and protected terminology checked."
+    },
+    "community.hero.text": {
+      "source": "Find ALUX official channels and connect with the community.",
+      "sourceHash": "94e53796d016ea45063450fe85af522b167918dfc688ac7aab8a66f4d608218c",
+      "text": "Tìm các kênh chính thức của ALUX và kết nối với cộng đồng.",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for natural localized community navigation and directory terminology."
+    },
+    "community.hero.title": {
+      "source": "Community",
+      "sourceHash": "bb501d7877eb7ddbd40baf7990e8058212e8140a2e6ceaaf2d54a6412b770bfd",
+      "text": "Cộng đồng",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for natural localized community navigation and directory terminology."
+    },
+    "community.metaDescription": {
+      "source": "Find ALUX official channels and connect with the community.",
+      "sourceHash": "94e53796d016ea45063450fe85af522b167918dfc688ac7aab8a66f4d608218c",
+      "text": "Tìm các kênh chính thức của ALUX và kết nối với cộng đồng.",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for natural localized community navigation and directory terminology."
+    },
+    "community.metaTitle": {
+      "source": "Community | ALUX Network",
+      "sourceHash": "3fb46d1d7c79ac3179a9ab865b78ddd012e7ee159884ed033b5b72be77db4ed3",
+      "text": "Cộng đồng | ALUX Network",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for natural localized community navigation and directory terminology."
+    },
+    "community.sections.0.announcements": {
+      "source": "Official announcements",
+      "sourceHash": "87bd30b41546715016c265b101a24e72dbf3a3ef8a7aa36fbc57f566b11b941e",
+      "text": "Thông báo chính thức",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for natural localized community navigation and directory terminology."
+    },
+    "community.sections.0.discordServer": {
+      "source": "Official server",
+      "sourceHash": "491d5a9fd6f620b9169fde3f7000b6906abae7a4ff3b4372ca858c95b2dc6ce3",
+      "text": "Máy chủ chính thức",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed concise official server label."
+    },
+    "community.sections.0.follow": {
+      "source": "Follow channel",
+      "sourceHash": "1592364c9266a7ec77cb1943bf363306a1f708aca9aca6f90cb17376a29e7a33",
+      "text": "Theo dõi kênh",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for natural localized community navigation and directory terminology."
+    },
+    "community.sections.0.global": {
+      "source": "Global community",
+      "sourceHash": "b62a4817fdf04e8bc2cba08174678804500109a2074a5d5ecc2c2c891c11f70d",
+      "text": "Cộng đồng toàn cầu",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for natural localized community navigation and directory terminology."
+    },
+    "community.sections.0.join": {
+      "source": "Join community",
+      "sourceHash": "04681294562acacbf9aebb94dcac084aa852d16b75fbd99267ee0527ee2b69ea",
+      "text": "Tham gia",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for natural localized community navigation and directory terminology."
+    },
+    "community.sections.0.languages": {
+      "source": "Language communities",
+      "sourceHash": "a6e3decadd031b8a6eb21b75759ae14737eace78a59f0ba4645cd78070e6321e",
+      "text": "Cộng đồng theo ngôn ngữ",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for natural localized community navigation and directory terminology."
     },
     "glvm.architecture.eyebrow": {
       "source": "Three-layer architecture",
@@ -2982,10 +3062,10 @@
     "home.metaTitle": {
       "source": "ALUX — Building the Global VM",
       "sourceHash": "70cb38d7a048da4271f5e6429cb1740aeffe4a82e60bb4af6e23a16ab67d7849",
-      "text": "ALUX — Xây dựng máy ảo toàn cầu",
+      "text": "ALUX — Xây dựng máy ảo toàn cục",
       "status": "ai-reviewed",
-      "reviewedAt": "2026-11-13T05:10:46.148Z",
-      "reviewerNotes": "Reviewed localized homepage positioning and block-explorer navigation against the English source. ALUX remains the brand name; the global VM is the existing GLVM concept."
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for localized phrasing and consistency with corresponding heading or navigation."
     },
     "home.sections.0.architecture.infrastructure.groups.0.0": {
       "source": "Public Blockchain",
@@ -3188,12 +3268,12 @@
       "reviewerNotes": "AI translation and second-pass source review; HTML, code and protected terminology checked."
     },
     "home.sections.10.items.1.0": {
-      "source": "Medium",
-      "sourceHash": "8e588cd187741f1cd76f5fab77b7208782a8c21d764ce7d7a4cf3ac4e0968873",
-      "text": "Medium",
+      "source": "Telegram",
+      "sourceHash": "acdd1e734125f341604c0efbabdcc4c4b0597e8f6235d66c2445edd1812838c1",
+      "text": "Telegram",
       "status": "ai-reviewed",
-      "reviewedAt": "2026-10-22T17:14:22.395Z",
-      "reviewerNotes": "AI translation and second-pass source review; HTML, code and protected terminology checked."
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for natural localized community navigation and directory terminology."
     },
     "home.sections.10.items.2.0": {
       "source": "X",
@@ -3234,6 +3314,14 @@
       "status": "ai-reviewed",
       "reviewedAt": "2026-10-22T17:14:22.395Z",
       "reviewerNotes": "AI translation and second-pass source review; HTML, code and protected terminology checked."
+    },
+    "home.sections.10.items.7.0": {
+      "source": "Facebook",
+      "sourceHash": "d41f5b4977ee05c6b61b3b5f054784628f5cd1cbe06a82a5484d1e6de6eefe85",
+      "text": "Facebook",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-11-13T04:58:41.778Z",
+      "reviewerNotes": "Preserve the official platform name in every locale, consistent with the other social channels."
     },
     "home.sections.10.title": {
       "source": "Channels",
@@ -5546,6 +5634,30 @@
       "status": "ai-reviewed",
       "reviewedAt": "2026-10-22T17:14:22.395Z",
       "reviewerNotes": "AI translation and second-pass source review; HTML, code and protected terminology checked."
+    },
+    "media.hero.title": {
+      "source": "Media",
+      "sourceHash": "d357175cfe8978d39b0f86552dcd9404973493e2816101d9ff6c05ee248ef6bd",
+      "text": "Truyền thông",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed localized media navigation and metadata."
+    },
+    "media.metaDescription": {
+      "source": "Find ALUX official media channels.",
+      "sourceHash": "7a81fd06c56b8e71e8f86c8d00403cd9a0c9b26c6a790e387a32f9f82ba231b1",
+      "text": "Tìm các kênh truyền thông chính thức của ALUX.",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed localized media navigation and metadata."
+    },
+    "media.metaTitle": {
+      "source": "Media | ALUX Network",
+      "sourceHash": "dae243ee92756325bb30e6437cffc227ca23402055558fe7142a00dc609861e6",
+      "text": "Truyền thông | ALUX Network",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed localized media navigation and metadata."
     },
     "parallelConcurrentComposable.close.eyebrow": {
       "source": "Why it matters",
@@ -8083,6 +8195,14 @@
       "reviewedAt": "2026-10-22T17:14:22.395Z",
       "reviewerNotes": "AI translation and second-pass source review; HTML, code and protected terminology checked."
     },
+    "ui.nav.community": {
+      "source": "Community",
+      "sourceHash": "bb501d7877eb7ddbd40baf7990e8058212e8140a2e6ceaaf2d54a6412b770bfd",
+      "text": "Cộng đồng",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for natural localized community navigation and directory terminology."
+    },
     "ui.nav.cta": {
       "source": "Contact Us",
       "sourceHash": "98b67063cf8e584d75e53b88472ee85473e01e0ea16f29ece9cc98f4a2710494",
@@ -8090,6 +8210,14 @@
       "status": "ai-reviewed",
       "reviewedAt": "2026-10-22T17:14:22.395Z",
       "reviewerNotes": "AI translation and second-pass source review; HTML, code and protected terminology checked."
+    },
+    "ui.nav.explorer": {
+      "source": "Explorer",
+      "sourceHash": "c39d646f10769b078ae82be4da7a0079ca91182b241e749be4276e08c215c654",
+      "text": "Khám phá chuỗi",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-11-13T05:10:46.148Z",
+      "reviewerNotes": "Reviewed localized homepage positioning and block-explorer navigation against the English source. ALUX remains the brand name; the global VM is the existing GLVM concept."
     },
     "ui.nav.home": {
       "source": "Home",
@@ -8131,6 +8259,22 @@
       "reviewedAt": "2026-10-22T17:14:22.395Z",
       "reviewerNotes": "AI translation and second-pass source review; HTML, code and protected terminology checked."
     },
+    "ui.nav.media": {
+      "source": "Media",
+      "sourceHash": "d357175cfe8978d39b0f86552dcd9404973493e2816101d9ff6c05ee248ef6bd",
+      "text": "Truyền thông",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed localized media navigation and metadata."
+    },
+    "ui.nav.more": {
+      "source": "More",
+      "sourceHash": "d47d7cb0e4f8fd2be5ee07826694c18917d83ca77d0a01698582d05f432db996",
+      "text": "Thêm",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for natural localized community navigation and directory terminology."
+    },
     "ui.nav.roadmap": {
       "source": "Roadmap",
       "sourceHash": "92375f997ffe65ab7f04eeda8cb2d7f69ebea949a06132afd53c83fff276ef54",
@@ -8146,6 +8290,14 @@
       "status": "ai-reviewed",
       "reviewedAt": "2026-10-22T17:14:22.395Z",
       "reviewerNotes": "AI translation and second-pass source review; HTML, code and protected terminology checked."
+    },
+    "ui.nav.tools": {
+      "source": "Tools",
+      "sourceHash": "ea93d6a262ecb87a9fa4d09edbd7654c046597936a8e235fc3949eb01775ff99",
+      "text": "Công cụ",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-11-13T05:40:42.851Z",
+      "reviewerNotes": "Localized Tools navigation category; educational content remains in Learn."
     },
     "ui.nav.vs": {
       "source": "For AI Agents",
@@ -9538,30 +9690,6 @@
       "status": "ai-reviewed",
       "reviewedAt": "2026-10-22T17:14:22.395Z",
       "reviewerNotes": "AI translation and second-pass source review; HTML, code and protected terminology checked."
-    },
-    "home.sections.10.items.7.0": {
-      "source": "Facebook",
-      "sourceHash": "d41f5b4977ee05c6b61b3b5f054784628f5cd1cbe06a82a5484d1e6de6eefe85",
-      "text": "Facebook",
-      "status": "ai-reviewed",
-      "reviewedAt": "2026-11-13T04:58:41.778Z",
-      "reviewerNotes": "Preserve the official platform name in every locale, consistent with the other social channels."
-    },
-    "ui.nav.explorer": {
-      "source": "Explorer",
-      "sourceHash": "c39d646f10769b078ae82be4da7a0079ca91182b241e749be4276e08c215c654",
-      "text": "Khám phá chuỗi",
-      "status": "ai-reviewed",
-      "reviewedAt": "2026-11-13T05:10:46.148Z",
-      "reviewerNotes": "Reviewed localized homepage positioning and block-explorer navigation against the English source. ALUX remains the brand name; the global VM is the existing GLVM concept."
-    },
-    "ui.nav.tools": {
-      "source": "Tools",
-      "sourceHash": "ea93d6a262ecb87a9fa4d09edbd7654c046597936a8e235fc3949eb01775ff99",
-      "text": "Công cụ",
-      "status": "ai-reviewed",
-      "reviewedAt": "2026-11-13T05:40:42.851Z",
-      "reviewerNotes": "Localized Tools navigation category; educational content remains in Learn."
     }
   }
 }

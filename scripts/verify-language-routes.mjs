@@ -59,14 +59,14 @@ if(process.argv.includes('--routing-only')) {
 }
 const fullCatalog = { window: {} };
 vm.runInNewContext(await fs.readFile(new URL('i18n/site.generated.js', root), 'utf8'), fullCatalog);
-const files = ["index", "for-ai-agents", "glvm", "alux-vs-others", "runtime-lab", "team", "roadmap"];
+const files = ["index", "for-ai-agents", "glvm", "alux-vs-others", "runtime-lab", "team", "roadmap", "community", "media"];
 for (const lang of languages) {
   for (const file of files) {
     const local = `${lang === "en" ? "" : lang + "/"}${file}.html`;
     const html = await fs.readFile(new URL(local, root), "utf8");
     assert(html.includes(`<html lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}">`), local);
     assert(html.includes(`data-prerendered="${lang}"`), local);
-    const expectedNav={index:'home','for-ai-agents':'vs',glvm:'learnGlvm','alux-vs-others':'learnAlux','runtime-lab':'learnPcc',team:'team',roadmap:'roadmap'}[file];
+    const expectedNav={index:'home','for-ai-agents':'vs',glvm:'learnGlvm','alux-vs-others':'learnAlux','runtime-lab':'learnPcc',team:'team',roadmap:'roadmap',community:'community',media:'media'}[file];
     const currentLinks=[...html.matchAll(/<a\b[^>]*aria-current="page"[^>]*>/g)];
     assert.equal(currentLinks.length,1,`${local}: current page must be marked before JavaScript`);
     assert(currentLinks[0][0].includes(`data-nav="${expectedNav}"`),`${local}: incorrect current navigation item`);
@@ -81,7 +81,7 @@ for (const lang of languages) {
     assert(!html.includes('src="/i18n/site.generated.js'), `${local}: unnecessary full-site catalog`);
     assert(/<script defer src="\/script\.js\?/.test(html), `${local}: runtime must not block parsing`);
     if (lang !== "en") {
-      assert(html.includes('class="technical-token"'), `${local}: word protection must exist before JavaScript loads`);
+      assert(["community","media"].includes(file)||html.includes('class="technical-token"'), `${local}: word protection must exist before JavaScript loads`);
       const shard = html.match(/<script defer src="\/(i18n\/runtime\/[^"?]+)\?v=([a-f0-9]{12})"><\/script>/);
       assert(shard, `${local}: missing scoped catalog`);
       const runtime = { window: {} };

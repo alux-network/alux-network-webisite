@@ -1,7 +1,7 @@
 {
   "language": "ja",
   "target": "Japanese, polished native Japanese product/protocol copy",
-  "updatedAt": "2026-11-03T08:28:03.607Z",
+  "updatedAt": "2026-12-11T19:20:03.519Z",
   "entries": {
     "aluxVsOthers.article.closingText": {
       "source": "In short, ALUX does not force every workflow into a short transaction. It makes long transactions that cross blocks and connect to Web 2 replayable today, while cross-shard and broader cross-runtime composition remain part of the architecture and roadmap.",
@@ -35,22 +35,6 @@
       "reviewedAt": "2026-07-14T07:58:16.856Z",
       "reviewerNotes": "Native Japanese punctuation and sentence-flow review against the current English source; ALUX terminology preserved."
     },
-    "aluxVsOthers.article.figureThreeCaption": {
-      "source": "Figure 3. The composite-transition architecture connects on-chain work with Web 2 services; cross-shard composition remains on the roadmap.",
-      "sourceHash": "140529f7a94602a8fa12d407609e86ffd5aa16c07712a5deac4020acdc8154f2",
-      "text": "図3　複合遷移アーキテクチャはオンチェーン処理と Web 2 サービスを接続します。シャード間コンポーザビリティは引き続きロードマップ上の計画です。",
-      "status": "ai-reviewed",
-      "reviewedAt": "2026-07-14T07:58:16.856Z",
-      "reviewerNotes": "Native Japanese punctuation and sentence-flow review against the current English source; ALUX terminology preserved."
-    },
-    "aluxVsOthers.article.figureTwoCaption": {
-      "source": "Figure 2. ALUX supports parallel and concurrent state transitions today and models composite transitions as the target architecture.",
-      "sourceHash": "f28395182d9593fdb250ea17fdaf1409df4813d77ca09ca2c7ec36db602f225c",
-      "text": "図2　ALUX は現在、並列・並行の状態遷移に対応しており、複合状態遷移は目標アーキテクチャとして位置づけています。",
-      "status": "ai-reviewed",
-      "reviewedAt": "2026-07-14T07:58:16.856Z",
-      "reviewerNotes": "Native Japanese punctuation and sentence-flow review against the current English source; ALUX terminology preserved."
-    },
     "aluxVsOthers.article.figures.compositeTakeaway": {
       "source": "<strong>Takeaway:</strong> ALUX supports cross-block execution and replayable Web 2 I/O today; cross-shard composition remains planned.",
       "sourceHash": "0f06a65655d786b5f9e74b02454640ad10e9786333a0fb09c89ddf15f7b0d8a3",
@@ -74,6 +58,22 @@
       "status": "ai-reviewed",
       "reviewedAt": "2026-07-13T13:43:16.874Z",
       "reviewerNotes": "Full native-Japanese review against the current English source; terminology, implementation status, and HTML structure verified."
+    },
+    "aluxVsOthers.article.figureThreeCaption": {
+      "source": "Figure 3. The composite-transition architecture connects on-chain work with Web 2 services; cross-shard composition remains on the roadmap.",
+      "sourceHash": "140529f7a94602a8fa12d407609e86ffd5aa16c07712a5deac4020acdc8154f2",
+      "text": "図3　複合遷移アーキテクチャはオンチェーン処理と Web 2 サービスを接続します。シャード間コンポーザビリティは引き続きロードマップ上の計画です。",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-07-14T07:58:16.856Z",
+      "reviewerNotes": "Native Japanese punctuation and sentence-flow review against the current English source; ALUX terminology preserved."
+    },
+    "aluxVsOthers.article.figureTwoCaption": {
+      "source": "Figure 2. ALUX supports parallel and concurrent state transitions today and models composite transitions as the target architecture.",
+      "sourceHash": "f28395182d9593fdb250ea17fdaf1409df4813d77ca09ca2c7ec36db602f225c",
+      "text": "図2　ALUX は現在、並列・並行の状態遷移に対応しており、複合状態遷移は目標アーキテクチャとして位置づけています。",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-07-14T07:58:16.856Z",
+      "reviewerNotes": "Native Japanese punctuation and sentence-flow review against the current English source; ALUX terminology preserved."
     },
     "aluxVsOthers.article.kicker": {
       "source": "ALUX Network",
@@ -882,6 +882,86 @@
       "status": "ai-reviewed",
       "reviewedAt": "2026-07-13T13:43:16.874Z",
       "reviewerNotes": "Full native-Japanese review against the current English source; terminology, implementation status, and HTML structure verified."
+    },
+    "community.hero.text": {
+      "source": "Find ALUX official channels and connect with the community.",
+      "sourceHash": "94e53796d016ea45063450fe85af522b167918dfc688ac7aab8a66f4d608218c",
+      "text": "ALUX の公式チャネルを見つけ、コミュニティに参加しましょう。",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for natural localized community navigation and directory terminology."
+    },
+    "community.hero.title": {
+      "source": "Community",
+      "sourceHash": "bb501d7877eb7ddbd40baf7990e8058212e8140a2e6ceaaf2d54a6412b770bfd",
+      "text": "コミュニティ",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for natural localized community navigation and directory terminology."
+    },
+    "community.metaDescription": {
+      "source": "Find ALUX official channels and connect with the community.",
+      "sourceHash": "94e53796d016ea45063450fe85af522b167918dfc688ac7aab8a66f4d608218c",
+      "text": "ALUX の公式チャネルを見つけ、コミュニティに参加しましょう。",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for natural localized community navigation and directory terminology."
+    },
+    "community.metaTitle": {
+      "source": "Community | ALUX Network",
+      "sourceHash": "3fb46d1d7c79ac3179a9ab865b78ddd012e7ee159884ed033b5b72be77db4ed3",
+      "text": "コミュニティ | ALUX Network",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for natural localized community navigation and directory terminology."
+    },
+    "community.sections.0.announcements": {
+      "source": "Official announcements",
+      "sourceHash": "87bd30b41546715016c265b101a24e72dbf3a3ef8a7aa36fbc57f566b11b941e",
+      "text": "公式アナウンス",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for natural localized community navigation and directory terminology."
+    },
+    "community.sections.0.discordServer": {
+      "source": "Official server",
+      "sourceHash": "491d5a9fd6f620b9169fde3f7000b6906abae7a4ff3b4372ca858c95b2dc6ce3",
+      "text": "公式サーバー",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed concise official server label."
+    },
+    "community.sections.0.follow": {
+      "source": "Follow channel",
+      "sourceHash": "1592364c9266a7ec77cb1943bf363306a1f708aca9aca6f90cb17376a29e7a33",
+      "text": "チャネルを購読",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for natural localized community navigation and directory terminology."
+    },
+    "community.sections.0.global": {
+      "source": "Global community",
+      "sourceHash": "b62a4817fdf04e8bc2cba08174678804500109a2074a5d5ecc2c2c891c11f70d",
+      "text": "グローバルコミュニティ",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for natural localized community navigation and directory terminology."
+    },
+    "community.sections.0.join": {
+      "source": "Join community",
+      "sourceHash": "04681294562acacbf9aebb94dcac084aa852d16b75fbd99267ee0527ee2b69ea",
+      "text": "コミュニティに参加",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for natural localized community navigation and directory terminology."
+    },
+    "community.sections.0.languages": {
+      "source": "Language communities",
+      "sourceHash": "a6e3decadd031b8a6eb21b75759ae14737eace78a59f0ba4645cd78070e6321e",
+      "text": "言語別コミュニティ",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for natural localized community navigation and directory terminology."
     },
     "glvm.architecture.eyebrow": {
       "source": "Three-layer architecture",
@@ -3188,12 +3268,12 @@
       "reviewerNotes": "Full native-Japanese review against the current English source; terminology, implementation status, and HTML structure verified."
     },
     "home.sections.10.items.1.0": {
-      "source": "Medium",
-      "sourceHash": "8e588cd187741f1cd76f5fab77b7208782a8c21d764ce7d7a4cf3ac4e0968873",
-      "text": "Medium",
+      "source": "Telegram",
+      "sourceHash": "acdd1e734125f341604c0efbabdcc4c4b0597e8f6235d66c2445edd1812838c1",
+      "text": "Telegram",
       "status": "ai-reviewed",
-      "reviewedAt": "2026-07-13T13:43:16.874Z",
-      "reviewerNotes": "Full native-Japanese review against the current English source; terminology, implementation status, and HTML structure verified."
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for natural localized community navigation and directory terminology."
     },
     "home.sections.10.items.2.0": {
       "source": "X",
@@ -3234,6 +3314,14 @@
       "status": "ai-reviewed",
       "reviewedAt": "2026-07-13T13:43:16.874Z",
       "reviewerNotes": "Full native-Japanese review against the current English source; terminology, implementation status, and HTML structure verified."
+    },
+    "home.sections.10.items.7.0": {
+      "source": "Facebook",
+      "sourceHash": "d41f5b4977ee05c6b61b3b5f054784628f5cd1cbe06a82a5484d1e6de6eefe85",
+      "text": "Facebook",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-11-13T04:58:41.752Z",
+      "reviewerNotes": "Preserve the official platform name in every locale, consistent with the other social channels."
     },
     "home.sections.10.title": {
       "source": "Channels",
@@ -5546,6 +5634,30 @@
       "status": "ai-reviewed",
       "reviewedAt": "2026-07-13T13:43:16.874Z",
       "reviewerNotes": "Full native-Japanese review against the current English source; terminology, implementation status, and HTML structure verified."
+    },
+    "media.hero.title": {
+      "source": "Media",
+      "sourceHash": "d357175cfe8978d39b0f86552dcd9404973493e2816101d9ff6c05ee248ef6bd",
+      "text": "メディア",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed localized media navigation and metadata."
+    },
+    "media.metaDescription": {
+      "source": "Find ALUX official media channels.",
+      "sourceHash": "7a81fd06c56b8e71e8f86c8d00403cd9a0c9b26c6a790e387a32f9f82ba231b1",
+      "text": "ALUX の公式メディアチャネルをご覧ください。",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed localized media navigation and metadata."
+    },
+    "media.metaTitle": {
+      "source": "Media | ALUX Network",
+      "sourceHash": "dae243ee92756325bb30e6437cffc227ca23402055558fe7142a00dc609861e6",
+      "text": "メディア | ALUX Network",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed localized media navigation and metadata."
     },
     "parallelConcurrentComposable.close.eyebrow": {
       "source": "Why it matters",
@@ -8083,6 +8195,14 @@
       "reviewedAt": "2026-07-13T13:43:16.874Z",
       "reviewerNotes": "Full native-Japanese review against the current English source; terminology, implementation status, and HTML structure verified."
     },
+    "ui.nav.community": {
+      "source": "Community",
+      "sourceHash": "bb501d7877eb7ddbd40baf7990e8058212e8140a2e6ceaaf2d54a6412b770bfd",
+      "text": "コミュニティ",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for natural localized community navigation and directory terminology."
+    },
     "ui.nav.cta": {
       "source": "Contact Us",
       "sourceHash": "98b67063cf8e584d75e53b88472ee85473e01e0ea16f29ece9cc98f4a2710494",
@@ -8090,6 +8210,14 @@
       "status": "ai-reviewed",
       "reviewedAt": "2026-07-13T13:43:16.874Z",
       "reviewerNotes": "Full native-Japanese review against the current English source; terminology, implementation status, and HTML structure verified."
+    },
+    "ui.nav.explorer": {
+      "source": "Explorer",
+      "sourceHash": "c39d646f10769b078ae82be4da7a0079ca91182b241e749be4276e08c215c654",
+      "text": "エクスプローラー",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-11-13T05:10:46.107Z",
+      "reviewerNotes": "Reviewed localized homepage positioning and block-explorer navigation against the English source. ALUX remains the brand name; the global VM is the existing GLVM concept."
     },
     "ui.nav.home": {
       "source": "Home",
@@ -8131,6 +8259,22 @@
       "reviewedAt": "2026-07-13T13:43:16.874Z",
       "reviewerNotes": "Full native-Japanese review against the current English source; terminology, implementation status, and HTML structure verified."
     },
+    "ui.nav.media": {
+      "source": "Media",
+      "sourceHash": "d357175cfe8978d39b0f86552dcd9404973493e2816101d9ff6c05ee248ef6bd",
+      "text": "メディア",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed localized media navigation and metadata."
+    },
+    "ui.nav.more": {
+      "source": "More",
+      "sourceHash": "d47d7cb0e4f8fd2be5ee07826694c18917d83ca77d0a01698582d05f432db996",
+      "text": "その他",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-12-12T00:00:00Z",
+      "reviewerNotes": "Reviewed for natural localized community navigation and directory terminology."
+    },
     "ui.nav.roadmap": {
       "source": "Roadmap",
       "sourceHash": "92375f997ffe65ab7f04eeda8cb2d7f69ebea949a06132afd53c83fff276ef54",
@@ -8147,6 +8291,14 @@
       "reviewedAt": "2026-07-13T13:43:16.874Z",
       "reviewerNotes": "Full native-Japanese review against the current English source; terminology, implementation status, and HTML structure verified."
     },
+    "ui.nav.tools": {
+      "source": "Tools",
+      "sourceHash": "ea93d6a262ecb87a9fa4d09edbd7654c046597936a8e235fc3949eb01775ff99",
+      "text": "ツール",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-11-13T05:40:42.810Z",
+      "reviewerNotes": "Localized Tools navigation category; educational content remains in Learn."
+    },
     "ui.nav.vs": {
       "source": "For AI Agents",
       "sourceHash": "0758b35faccf817dcc802aa45560f2cd2a0ae8eb405fc79b8cd1257c0170c41b",
@@ -8162,6 +8314,30 @@
       "status": "human-reviewed",
       "reviewedAt": "2026-07-29T06:00:00.000Z",
       "reviewerNotes": "アクセシブルネームをローカライズしました。"
+    },
+    "ui.roadmapSort.label": {
+      "source": "Roadmap order",
+      "sourceHash": "897c0cfaec30b85c0e5f0e0b582fcef5f316a8438376fd035ec03fbb401cc4c8",
+      "text": "ロードマップの並び順",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-10-12T00:00:00.000Z",
+      "reviewerNotes": "Reviewed sorting control labels for the roadmap."
+    },
+    "ui.roadmapSort.newest": {
+      "source": "Newest",
+      "sourceHash": "d15efa178cf65ae16596a270671aa320bc9d2a5f18d78ecc5d479f73b3ffd51e",
+      "text": "新しい順",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-10-12T00:00:00.000Z",
+      "reviewerNotes": "Reviewed sorting control labels for the roadmap."
+    },
+    "ui.roadmapSort.oldest": {
+      "source": "Oldest",
+      "sourceHash": "505dc450753e546ecbef6830acea257dc35d0d5303d8e76d0d605a7997a10a42",
+      "text": "古い順",
+      "status": "ai-reviewed",
+      "reviewedAt": "2026-10-12T00:00:00.000Z",
+      "reviewerNotes": "Reviewed sorting control labels for the roadmap."
     },
     "vs.metaDescription": {
       "source": "How ALUX gives production AI agents cross-block continuity, tuple-space coordination, native OCAP support, and an EVM path through TSAC.",
@@ -9514,54 +9690,6 @@
       "status": "ai-reviewed",
       "reviewedAt": "2026-07-13T13:43:16.874Z",
       "reviewerNotes": "Full native-Japanese review against the current English source; terminology, implementation status, and HTML structure verified."
-    },
-    "ui.roadmapSort.label": {
-      "source": "Roadmap order",
-      "sourceHash": "897c0cfaec30b85c0e5f0e0b582fcef5f316a8438376fd035ec03fbb401cc4c8",
-      "text": "ロードマップの並び順",
-      "status": "ai-reviewed",
-      "reviewedAt": "2026-10-12T00:00:00.000Z",
-      "reviewerNotes": "Reviewed sorting control labels for the roadmap."
-    },
-    "ui.roadmapSort.newest": {
-      "source": "Newest",
-      "sourceHash": "d15efa178cf65ae16596a270671aa320bc9d2a5f18d78ecc5d479f73b3ffd51e",
-      "text": "新しい順",
-      "status": "ai-reviewed",
-      "reviewedAt": "2026-10-12T00:00:00.000Z",
-      "reviewerNotes": "Reviewed sorting control labels for the roadmap."
-    },
-    "ui.roadmapSort.oldest": {
-      "source": "Oldest",
-      "sourceHash": "505dc450753e546ecbef6830acea257dc35d0d5303d8e76d0d605a7997a10a42",
-      "text": "古い順",
-      "status": "ai-reviewed",
-      "reviewedAt": "2026-10-12T00:00:00.000Z",
-      "reviewerNotes": "Reviewed sorting control labels for the roadmap."
-    },
-    "home.sections.10.items.7.0": {
-      "source": "Facebook",
-      "sourceHash": "d41f5b4977ee05c6b61b3b5f054784628f5cd1cbe06a82a5484d1e6de6eefe85",
-      "text": "Facebook",
-      "status": "ai-reviewed",
-      "reviewedAt": "2026-11-13T04:58:41.752Z",
-      "reviewerNotes": "Preserve the official platform name in every locale, consistent with the other social channels."
-    },
-    "ui.nav.explorer": {
-      "source": "Explorer",
-      "sourceHash": "c39d646f10769b078ae82be4da7a0079ca91182b241e749be4276e08c215c654",
-      "text": "エクスプローラー",
-      "status": "ai-reviewed",
-      "reviewedAt": "2026-11-13T05:10:46.107Z",
-      "reviewerNotes": "Reviewed localized homepage positioning and block-explorer navigation against the English source. ALUX remains the brand name; the global VM is the existing GLVM concept."
-    },
-    "ui.nav.tools": {
-      "source": "Tools",
-      "sourceHash": "ea93d6a262ecb87a9fa4d09edbd7654c046597936a8e235fc3949eb01775ff99",
-      "text": "ツール",
-      "status": "ai-reviewed",
-      "reviewedAt": "2026-11-13T05:40:42.810Z",
-      "reviewerNotes": "Localized Tools navigation category; educational content remains in Learn."
     }
   }
 }
