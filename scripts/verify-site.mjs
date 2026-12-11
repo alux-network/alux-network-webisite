@@ -11,7 +11,7 @@ const activePages = [
   "alux-vs-others.html",
   "runtime-lab.html",
   "team.html",
-  "roadmap.html"
+  "roadmap.html", "community.html", "media.html"
 ];
 const compatibilityPage = "parallel-concurrent-composable.html";
 const allPages = [...activePages, ...translatedLocales.flatMap(locale => activePages.map(page => `${locale.code}/${page}`)), compatibilityPage];

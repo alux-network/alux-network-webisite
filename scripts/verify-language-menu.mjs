@@ -92,14 +92,14 @@ try {
                   assert.equal(await page.locator('[aria-controls="learn-menu"]').getAttribute('aria-expanded'), 'false');
                   await activate(page.locator('[aria-controls="learn-menu"]'));
                 }
-                const toolsTrigger = page.locator('[aria-controls="tools-menu"]');
+                const toolsTrigger = page.locator('[aria-controls="more-menu"]');
                 await activate(toolsTrigger);
-                assert.equal(await toolsTrigger.getAttribute('aria-expanded'), 'true', 'Tools did not open');
-                assert.equal(await page.locator('#tools-menu a').getAttribute('aria-current'), null, 'External Explorer is not the current homepage');
+                assert.equal(await toolsTrigger.getAttribute('aria-expanded'), 'true', 'More did not open');
+                assert.equal(await page.locator('#more-menu a[data-nav=explorer]').getAttribute('aria-current'), null, 'External Explorer is not the current homepage');
                 assert.equal(await page.locator('[aria-controls="learn-menu"]').getAttribute('aria-expanded'), 'false');
                 await toolsTrigger.focus();
                 await page.keyboard.press('ArrowDown');
-                assert(await page.locator('#tools-menu a').evaluate(element => element === document.activeElement));
+                assert(await page.locator('#more-menu a[data-nav=explorer]').evaluate(element => element === document.activeElement));
                 await page.keyboard.press('Escape');
                 assert.equal(await toolsTrigger.getAttribute('aria-expanded'), 'false');
                 assert(await toolsTrigger.evaluate(element => element === document.activeElement));
@@ -114,6 +114,7 @@ try {
                     display:getComputedStyle(menu).display,
                     internalScroll:menu.scrollHeight - menu.clientHeight,
                     columns:getComputedStyle(menu).gridTemplateColumns.split(/\s+/).length,
+                    rows:getComputedStyle(menu).gridTemplateRows.split(/\s+/).length,
                     pageWidth:document.documentElement.scrollWidth,
                     items:[...menu.children].map(item => ({code:item.dataset.lang, text:item.textContent, checked:item.getAttribute('aria-checked'), clipped:item.scrollWidth > item.clientWidth + 1})),
                     competingMenu:[...document.querySelectorAll('.nav-dropdown')].some(menu => menu.classList.contains('open')) || (matchMedia('(max-width: 1180px)').matches && document.querySelector('.site-nav').classList.contains('open'))
@@ -135,9 +136,9 @@ try {
                   await page.keyboard.press('ArrowDown');
                   assert.equal(await page.evaluate(() => document.activeElement.dataset.lang), locales[0].code);
                   await page.keyboard.press('ArrowDown');
-                  assert.equal(await page.evaluate(() => document.activeElement.dataset.lang), locales[state.columns].code);
+                  assert.equal(await page.evaluate(() => document.activeElement.dataset.lang), locales[1].code);
                   await page.keyboard.press(locale.code === 'ar' ? 'ArrowLeft' : 'ArrowRight');
-                  assert.equal(await page.evaluate(() => document.activeElement.dataset.lang), locales[state.columns + 1].code);
+                  assert.equal(await page.evaluate(() => document.activeElement.dataset.lang), locales[state.rows + 1].code);
                   await page.keyboard.press('End');
                   assert.equal(await page.evaluate(() => document.activeElement.dataset.lang), locales.at(-1).code);
                   await page.keyboard.press('Tab');

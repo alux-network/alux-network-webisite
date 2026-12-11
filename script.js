@@ -28,6 +28,9 @@ const ui = {
       vs: "For AI Agents",
       learn: "Learn",
       tools: "Tools",
+      more: "More",
+      community: "Community",
+      media: "Media",
       learnGlvm: "GLVM",
       blog: "Blog",
       learnAlux: "ALUX VS Others",
@@ -399,10 +402,10 @@ const pageData = {
         type: "links",
         eyebrow: "Learn More",
         title: "Channels",
-        itemOrder: [2, 3, 5, 0, 6, 7, 4, 1],
+        itemOrder: [2, 1, 3, 0, 5, 6, 4, 7],
         items: [
           ["GitHub", "https://github.com/alux-network"],
-          ["Medium", "https://medium.com/@alux_network"],
+          ["Telegram", "community.html#telegram"],
           ["X", "https://x.com/alux_network"],
           ["Discord", "https://discord.gg/HTBcp4ehDy"],
           ["Instagram", "https://www.instagram.com/alux.network/"],
@@ -994,7 +997,29 @@ const glvmPageEn = {
   }
 };
 
+const telegramLanguages = [
+  ["中文", "zh"], ["한국어", "ko"], ["日本語", "ja"], ["Español", "es"],
+  ["العربية", "ar"], ["Русский", "ru"], ["Deutsch", "de"], ["Français", "fr"],
+  ["Українська", "uk"], ["Tiếng Việt", "vi"]
+];
+const communityPage = {
+  metaTitle: "Community | ALUX Network",
+  metaDescription: "Find ALUX official channels and connect with the community.",
+  hero: { title: "Community", text: "Find ALUX official channels and connect with the community." },
+  sections: [{
+    type: "telegramDirectory", discordServer: "Official server", announcements: "Official announcements", global: "Global community",
+    languages: "Language communities", follow: "Follow channel", join: "Join community"
+  }]
+};
+const mediaPage = {
+  metaTitle: "Media | ALUX Network",
+  metaDescription: "Find ALUX official media channels.",
+  hero: { title: "Media" },
+  sections: [{ type: "mediaDirectory" }]
+};
 const pages = {
+  media: { en: mediaPage },
+  community: { en: communityPage },
   home: { en: pageData.home },
   vs: {},
   aluxVsOthers: { en: pageData.aluxVsOthers },
@@ -1834,7 +1859,7 @@ function applyGeneratedSiteI18n() {
       "parallelConcurrentComposable",
       "glvm",
       "team",
-      "roadmap"
+      "roadmap", "community", "media"
     ].forEach((pageKey) => {
       const pageSet = pages[pageKey];
       if (!pageSet || !pageSet.en) return;
@@ -2237,6 +2262,7 @@ function renderHomeHeroTitle(value = "", lang = "en") {
     zh: value === "构建全局虚拟机" ? ["构建全局虚拟机"] : null,
     ko: value === "전역 VM 구축" ? ["전역 VM 구축"] : null,
     ja: value === "グローバル VM を構築する" ? ["グローバル VM を", "構築する"] : null,
+    ru: value === "Создаём глобальную VM" ? ["Создаём", "глобальную VM"] : null,
     ar: value === "نبني الآلة الافتراضية العالمية" ? ["نبني الآلة", "الافتراضية العالمية"] : null
   };
   const lines = localizedLines[lang];
@@ -2244,7 +2270,7 @@ function renderHomeHeroTitle(value = "", lang = "en") {
   if (lines) {
     return lines
       .map((line) => `<span class="hero-home-title-line">${escapeAttribute(line)}</span>`)
-      .join(lang === "ar" ? " " : "");
+      .join(["ar", "ru"].includes(lang) ? " " : "");
   }
 
   return value.replace(/^ALUX\b/, '<span class="hero-home-brand">ALUX</span>');
@@ -2269,6 +2295,8 @@ function renderHomeHeroText(value = "", lang = "en") {
 }
 
 function renderHero(hero, lang) {
+  if (currentPage === "media") return `<h1 class="sr-only">${escapeAttribute(hero.title)}</h1>`;
+  if (currentPage === "community") return `<h1 class="sr-only">${escapeAttribute(hero.title)}</h1>`;
   if (!hero || hero.hidden) return "";
   const renderHeroCopy = (value = "") => escapeAttribute(value).split(/\n+/).join("<br>");
   const loop = hero.loop ? `<p class="hero-loop">${renderHeroCopy(hero.loop)}</p>` : "";
@@ -4096,12 +4124,14 @@ function renderAluxVsOthersPage(page) {
   `;
 }
 
+// Official Discord symbol variants: https://discord.com/branding
+const discordWhiteIcon = `<svg aria-hidden="true" width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M40.575 0C39.9562 1.09866 39.4006 2.2352 38.8954 3.397C34.0967 2.67719 29.2096 2.67719 24.3982 3.397C23.9057 2.2352 23.3374 1.09866 22.7186 0C18.2104 0.770324 13.8157 2.12155 9.64839 4.02841C1.38951 16.2652 -0.845688 28.1863 0.265599 39.9432C5.10222 43.517 10.5197 46.2447 16.2909 47.9874C17.5916 46.2447 18.7407 44.3883 19.7257 42.4562C17.8568 41.7616 16.0509 40.8903 14.3208 39.88C14.7755 39.5517 15.2175 39.2107 15.6468 38.8824C25.7873 43.6559 37.5316 43.6559 47.6847 38.8824C48.1141 39.236 48.5561 39.577 49.0107 39.88C47.2806 40.9029 45.4748 41.7616 43.5931 42.4688C44.5781 44.4009 45.7273 46.2573 47.028 48C52.7991 46.2573 58.2167 43.5422 63.0533 39.9684C64.3666 26.3299 60.8055 14.5099 53.6452 4.04104C49.4905 2.13418 45.0959 0.782952 40.5876 0.0252565L40.575 0ZM21.1401 32.7072C18.0209 32.7072 15.4321 29.8785 15.4321 26.3804C15.4321 22.8824 17.9199 20.041 21.1275 20.041C24.3351 20.041 26.886 22.895 26.8354 26.3804C26.7849 29.8658 24.3224 32.7072 21.1401 32.7072ZM42.1788 32.7072C39.047 32.7072 36.4834 29.8785 36.4834 26.3804C36.4834 22.8824 38.9712 20.041 42.1788 20.041C45.3864 20.041 47.9246 22.895 47.8741 26.3804C47.8236 29.8658 45.3611 32.7072 42.1788 32.7072Z" fill="white"/></svg>`;
 const socialChannelIcons = {
   Facebook: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 22v-9h3l.5-4H14V6.5c0-1.2.4-2 2.1-2H18V1.1A25 25 0 0 0 15.2 1C12.4 1 10 2.7 10 6v3H7v4h3v9h4Z"/></svg>`,
   GitHub: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .7a11.3 11.3 0 0 0-3.57 22c.57.1.78-.25.78-.55V20c-3.18.69-3.85-1.35-3.85-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.54-.29-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.11 1.17a10.8 10.8 0 0 1 5.67 0c2.16-1.48 3.11-1.17 3.11-1.17.62 1.58.23 2.74.11 3.03.74.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.36-5.23 5.65.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.79.55A11.3 11.3 0 0 0 12 .7Z"/></svg>`,
-  Medium: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="5" fill="currentColor"/><ellipse cx="15.5" cy="12" rx="2.8" ry="5" fill="currentColor"/><ellipse cx="21" cy="12" rx="1.2" ry="4.4" fill="currentColor"/></svg>`,
+  Telegram: `<img src="/assets/social/icons/telegram.svg" alt="" aria-hidden="true" width="40" height="40">`,
   X: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>`,
-  Discord: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 6.2A14 14 0 0 1 10 5l.45.9a11 11 0 0 1 3.1 0L14 5a14 14 0 0 1 3 1.2c1.4 2.1 2.1 4.4 2 6.8-1.5 1.9-3.3 3-5.2 3.6l-.8-1.1c.9-.3 1.6-.7 2.2-1.2-2.1 1-4.3 1-6.4 0 .6.5 1.3.9 2.2 1.2l-.8 1.1C8.3 16 6.5 14.9 5 13c-.1-2.4.6-4.7 2-6.8Z"/><circle class="social-icon-cutout" cx="9.3" cy="11.2" r="1.25"/><circle class="social-icon-cutout" cx="14.7" cy="11.2" r="1.25"/></svg>`,
+  Discord: `<svg aria-hidden="true" width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M40.9051 0C40.2863 1.09866 39.7306 2.2352 39.2255 3.397C34.4268 2.67719 29.5396 2.67719 24.7283 3.397C24.2358 2.2352 23.6675 1.09866 23.0487 0C18.5404 0.770324 14.1458 2.12155 9.97847 4.02841C1.71959 16.2652 -0.51561 28.1863 0.595677 39.9432C5.4323 43.517 10.8498 46.2447 16.6209 47.9874C17.9216 46.2447 19.0708 44.3883 20.0558 42.4562C18.1868 41.7616 16.381 40.8903 14.6509 39.88C15.1055 39.5517 15.5475 39.2107 15.9769 38.8824C26.1174 43.6559 37.8617 43.6559 48.0148 38.8824C48.4441 39.236 48.8861 39.577 49.3407 39.88C47.6107 40.9029 45.8048 41.7616 43.9232 42.4688C44.9082 44.4009 46.0574 46.2573 47.3581 48C53.1292 46.2573 58.5467 43.5422 63.3834 39.9684C64.6967 26.3299 61.1355 14.5099 53.9753 4.04104C49.8206 2.13418 45.426 0.782952 40.9177 0.0252565L40.9051 0ZM21.4702 32.7072C18.351 32.7072 15.7622 29.8785 15.7622 26.3804C15.7622 22.8824 18.25 20.041 21.4576 20.041C24.6651 20.041 27.216 22.895 27.1655 26.3804C27.115 29.8658 24.6525 32.7072 21.4702 32.7072ZM42.5089 32.7072C39.3771 32.7072 36.8135 29.8785 36.8135 26.3804C36.8135 22.8824 39.3013 20.041 42.5089 20.041C45.7164 20.041 48.2547 22.895 48.2042 26.3804C48.1537 29.8658 45.6912 32.7072 42.5089 32.7072Z" fill="black"/></svg>`,
   Instagram: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.7" r="1.25" fill="currentColor"/></svg>`,
   YouTube: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 8.1a3 3 0 0 0-2.1-2.12C18.05 5.5 12 5.5 12 5.5s-6.05 0-7.9.48A3 3 0 0 0 2 8.1 31 31 0 0 0 1.5 12 31 31 0 0 0 2 15.9a3 3 0 0 0 2.1 2.12c1.85.48 7.9.48 7.9.48s6.05 0 7.9-.48A3 3 0 0 0 22 15.9a31 31 0 0 0 .5-3.9 31 31 0 0 0-.5-3.9Z"/><path class="social-icon-cutout" d="m10 15.5 5.2-3.5L10 8.5v7Z"/></svg>`,
   LinkedIn: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM3.86 9h2.96v11.45H3.86V9Zm5.49 0h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9Z"/></svg>`
@@ -4112,6 +4142,26 @@ function renderSocialChannelIcon(label) {
 }
 
 function renderSection(section, index = -1) {
+  if (section.type === "mediaDirectory") {
+    const channels = pageData.home.sections.find(item => item.type === "links");
+    const names = ["X", "YouTube", "WeChat Channels", "Instagram", "Facebook", "LinkedIn"];
+    return `<section class="media-directory"><div class="media-grid">${names.map(name => {
+      if (name === "WeChat Channels") {
+        const lang = document.documentElement.lang;
+        const label = lang === "zh" ? "微信视频号" : lang === "zh-hant" ? "微信視頻號" : name;
+        return `<div class="media-entry media-wechat"><span class="media-entry-main"><span class="media-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M19.1937 3.18117C20.3555 2.71123 21.3487 3.16205 21.8663 4.45774C23.2592 7.94366 19.9988 21.1333 17.4407 21.1333C16.6131 21.1333 15.7836 20.4447 14.8173 19.2068C14.3818 18.6489 13.9272 17.9838 13.4597 17.2333C13.0858 16.6328 12.7182 16.0015 12.3651 15.3626L12.0001 14.6901L11.9825 14.722C11.5257 15.5772 11.0385 16.4327 10.5399 17.2333C10.0725 17.9838 9.61783 18.6489 9.18231 19.2068C8.21598 20.4447 7.38653 21.1333 6.55888 21.1333C4.00086 21.1333 0.740407 7.94366 2.13327 4.45778C2.6509 3.16204 3.64414 2.71123 4.80589 3.18117C5.6482 3.5219 6.57782 4.3366 7.61665 5.55703C8.23486 6.28331 8.88155 7.14336 9.54718 8.11022C10.2842 9.18072 11.0062 10.3255 11.6841 11.4699L12.0002 12.0085L12.3156 11.4699C12.8578 10.5544 13.4284 9.63861 14.0123 8.76083L14.4524 8.11022C15.1181 7.14336 15.7648 6.28331 16.383 5.55703C17.4218 4.3366 18.3514 3.5219 19.1937 3.18117ZM4.32415 4.35258C3.83357 4.15413 3.58079 4.26886 3.31915 4.92382C2.86195 6.06804 3.05394 8.9514 3.73172 12.1871L3.89027 12.9114L4.06441 13.6438C4.91993 17.1047 6.15077 19.8682 6.55888 19.8682C6.83822 19.8682 7.44795 19.362 8.17369 18.4323C8.57863 17.9136 9.00904 17.284 9.45462 16.5685C9.8163 15.9877 10.1733 15.3745 10.5167 14.7531L10.9319 13.9859L11.2802 13.315L10.916 12.6774L10.5842 12.1107C9.91996 10.9892 9.21275 9.86797 8.49374 8.82358C7.85084 7.88975 7.22921 7.06302 6.64196 6.37311C5.72617 5.29724 4.92611 4.59608 4.32415 4.35258ZM20.6804 4.92377C20.4188 4.26886 20.1661 4.15413 19.6755 4.35258C19.0735 4.59608 18.2735 5.29724 17.3577 6.37311C16.7704 7.06302 16.1488 7.88975 15.5059 8.82358C14.9307 9.6591 14.363 10.5438 13.8189 11.4384L13.2452 12.3998L12.7184 13.315L12.8991 13.6647L13.1443 14.1298C13.5889 14.9621 14.0628 15.7941 14.545 16.5685C14.9906 17.284 15.421 17.9136 15.8259 18.4323C16.5517 19.362 17.1614 19.8682 17.4407 19.8682C17.8488 19.8682 19.0797 17.1047 19.9352 13.6438L20.1094 12.9114C20.9137 9.3881 21.1715 6.1528 20.6804 4.92377Z"/></svg></span><span class="media-account"><strong>${label}</strong><small dir="ltr">ALUX-Network</small></span></span></div>`;
+      }
+      const [, href] = channels.items.find(([label]) => label === name);
+      const slug = href.split("/").filter(Boolean).at(-1);
+      const account = name === "LinkedIn" ? "Foundation ALUX" : "@" + slug.replace(/^@/, "");
+      return `<a class="media-entry" href="${href}" target="_blank" rel="noreferrer"><span class="media-entry-main"><span class="media-icon">${renderSocialChannelIcon(name)}</span><span class="media-account"><strong>${name}</strong><small dir="ltr">${escapeAttribute(account)}</small></span></span><span aria-hidden="true">↗</span></a>`;
+    }).join("")}</div></section>`;
+  }
+  if (section.type === "telegramDirectory") {
+    const link = (name, handle, action) => `<a class="telegram-card" href="https://t.me/${handle}" target="_blank" rel="noreferrer"><span class="telegram-card-copy"><strong dir="auto">${name}</strong><small dir="ltr">@${handle}</small></span><span class="telegram-card-action" aria-label="${escapeAttribute(action)}"><span aria-hidden="true">↗</span></span></a>`;
+    const discord = pageData.home.sections.find(item => item.type === "links").items.find(([label]) => label === "Discord")[1];
+    return `<div class="community-directory"><section class="community-platform discord-platform"><div class="platform-heading"><span class="platform-icon">${discordWhiteIcon}</span><h2>Discord</h2></div><a class="discord-entry" href="${discord}" target="_blank" rel="noreferrer"><span class="discord-title"><strong>ALUX</strong><small>${section.discordServer}</small></span><span class="platform-action">${section.join} <span aria-hidden="true">↗</span></span></a></section><section id="telegram" class="community-platform telegram-platform"><div class="platform-heading"><span class="platform-icon">${renderSocialChannelIcon("Telegram")}</span><h2>Telegram</h2></div><div class="telegram-featured"><div><h3>${section.announcements}</h3>${link("ALUX", "alux_network", section.follow)}</div><div><h3>${section.global}</h3>${link("ALUX Network", "alux_en", section.join)}</div></div><h3 class="telegram-language-title">${section.languages}</h3><div class="telegram-grid">${telegramLanguages.map(([name, code]) => link(name, "alux_" + code, section.join)).join("")}</div></section></div>`;
+  }
   if (currentPage === "team" && section.type === "teamGrid") {
     return renderTeamGridSection(section);
   }
@@ -4176,7 +4226,7 @@ function renderSection(section, index = -1) {
     const orderedItems = section.itemOrder
       ? section.itemOrder.map(itemIndex => section.items[itemIndex])
       : section.items;
-    return `<section class="section community-section fade-in"><div class="community-card"><div class="community-copy"><p class="eyebrow">${section.eyebrow}</p><h2>${section.title}</h2></div><div class="social-links">${orderedItems.map(([label, href]) => `<a class="social-link" href="${href}" ${href.startsWith("http") ? 'target="_blank" rel="noreferrer"' : ""}><span class="social-link-main"><span class="social-link-icon" aria-hidden="true">${renderSocialChannelIcon(label)}</span><span class="social-link-label">${label}</span></span><span class="social-link-arrow" aria-hidden="true">→</span></a>`).join("")}</div></div></section>`;
+    return `<section class="section community-section fade-in"><div class="community-card"><div class="community-copy"><p class="eyebrow">${section.eyebrow}</p><h2>${section.title}</h2></div><div class="social-links">${orderedItems.map(([label, href]) => `<a class="social-link" data-brand="${escapeAttribute(label.toLowerCase())}" href="${href}" ${href.startsWith("http") ? 'target="_blank" rel="noreferrer"' : ""}><span class="social-link-main"><span class="social-link-icon" aria-hidden="true">${label === "Telegram" ? `<svg viewBox="0 0 1000 1000" aria-hidden="true"><circle cx="500" cy="500" r="500" class="home-telegram-circle"/><path d="M226.328419,494.722069 C372.088573,431.216685 469.284839,389.350049 517.917216,369.122161 C656.772535,311.36743 685.625481,301.334815 704.431427,301.003532 C708.567621,300.93067 717.815839,301.955743 723.806446,306.816707 C728.864797,310.92121 730.256552,316.46581 730.922551,320.357329 C731.588551,324.248848 732.417879,333.113828 731.758626,340.040666 C724.234007,419.102486 691.675104,610.964674 675.110982,699.515267 C668.10208,736.984342 654.301336,749.547532 640.940618,750.777006 C611.904684,753.448938 589.856115,731.588035 561.733393,713.153237 C517.726886,684.306416 492.866009,666.349181 450.150074,638.200013 C400.78442,605.66878 432.786119,587.789048 460.919462,558.568563 C468.282091,550.921423 596.21508,434.556479 598.691227,424.000355 C599.00091,422.680135 599.288312,417.758981 596.36474,415.160431 C593.441168,412.561881 589.126229,413.450484 586.012448,414.157198 C581.598758,415.158943 511.297793,461.625274 375.109553,553.556189 C355.154858,567.258623 337.080515,573.934908 320.886524,573.585046 C303.033948,573.199351 268.692754,563.490928 243.163606,555.192408 C211.851067,545.013936 186.964484,539.632504 189.131547,522.346309 C190.260287,513.342589 202.659244,504.134509 226.328419,494.722069 Z" class="home-telegram-plane"/></svg>` : renderSocialChannelIcon(label)}</span><span class="social-link-label">${label}</span></span><span class="social-link-arrow" aria-hidden="true">→</span></a>`).join("")}</div></div></section>`;
   }
   if (section.type === "paragraph") {
     if (currentPage === "home" && [7, 8].includes(index)) {
@@ -4680,7 +4730,8 @@ function updateActiveNavigation() {
     parallelConcurrentComposable: "runtime-lab.html",
     glvm: "glvm.html",
     team: "team.html",
-    roadmap: "roadmap.html"
+    roadmap: "roadmap.html",
+    community: "community.html", media: "media.html"
   };
   const activeHref = activeHrefByPage[currentPage];
   const learnPages = new Set(["glvm", "aluxVsOthers", "parallelConcurrentComposable"]);
@@ -4691,7 +4742,7 @@ function updateActiveNavigation() {
     const parts = pathname.split('/').filter(Boolean);
     if (supportedLanguages.has(parts[0]) && parts[0] !== 'en') parts.shift();
     const normalized = ('/'+parts.join('/')).replace(/\.html$/, "") || "/";
-    const isActive = destination.origin === new URL(window.location.href).origin && normalized === activeHref.replace(/\.html$/, "").replace(/^(?!\/)/, "/");
+    const isActive = destination.origin === new URL(window.location.href).origin && (normalized === activeHref.replace(/\.html$/, "").replace(/^(?!\/)/, "/"));
     anchor.classList.toggle("active-link", isActive);
     if (isActive) {
       anchor.setAttribute("aria-current", "page");
@@ -5035,12 +5086,12 @@ function initLanguageDropdown() {
     if (navigationKeys.includes(event.key)) {
       openLanguageMenu();
     }
-    const columns = getComputedStyle(langDropdown.querySelector('.lang-menu')).gridTemplateColumns.split(/\s+/).length;
+    const rows = getComputedStyle(langDropdown.querySelector('.lang-menu')).gridTemplateRows.split(/\s+/).length;
     const rtl = document.documentElement.dir === 'rtl';
-    if (event.key === 'ArrowDown') target = buttons[index < 0 ? 0 : (index + columns) % buttons.length];
-    if (event.key === 'ArrowUp') target = buttons[index < 0 ? buttons.length - 1 : (index + buttons.length - columns) % buttons.length];
+    if (event.key === 'ArrowDown') target = buttons[index < 0 ? 0 : (index + 1) % buttons.length];
+    if (event.key === 'ArrowUp') target = buttons[index < 0 ? buttons.length - 1 : (index + buttons.length - 1) % buttons.length];
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-      const step = (event.key === 'ArrowRight') !== rtl ? 1 : -1;
+      const step = (event.key === 'ArrowRight') !== rtl ? rows : -rows;
       target = buttons[index < 0 ? 0 : (index + buttons.length + step) % buttons.length];
     }
     if (event.key === 'Home') target = buttons[0];

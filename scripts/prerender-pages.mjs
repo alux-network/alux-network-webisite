@@ -9,7 +9,7 @@ const source=await fs.readFile(path.join(root,'script.js'),'utf8');
 const translations=await fs.readFile(path.join(root,'i18n/site.generated.js'),'utf8');
 const routing=localeBootstrap+await fs.readFile(path.join(root,'scripts/language-routing.js'),'utf8');
 const roadmapTemplate=await fs.readFile(path.join(root,'scripts/templates/roadmap.html'),'utf8');
-const files=['index.html','for-ai-agents.html','glvm.html','alux-vs-others.html','runtime-lab.html','team.html','roadmap.html'];
+const files=['index.html','for-ai-agents.html','glvm.html','alux-vs-others.html','runtime-lab.html','team.html','roadmap.html','community.html','media.html'];
 const checkOnly=process.argv.includes('--check');
 const selectedArg=process.argv.find(arg=>arg.startsWith('--lang='));
 const renderLanguages=selectedArg?selectedArg.slice(7).split(','):languages;
@@ -95,14 +95,15 @@ for(const file of files){
   const main=protectInitialText(file==='roadmap.html'?roadmap(language,result):'<main id="page-content" data-prerendered="'+language+'">'+result.markup+'</main>',language,result);
   if(!/<h[1-6]\b/.test(main))throw Error(file+': empty content');
   html=html.replace(/<main\b[^>]*id="page-content"[^>]*>[\s\S]*?<\/main>/,()=>main);
-  // Rebuild only this shared group; keep Learn content and Blog's main-nav position.
-  html=html.replace(/\s*<div class="nav-dropdown" data-nav-group="tools">[\s\S]*?<\/div>\s*<\/div>/g,'').replace(/\s*<a\b[^>]*data-nav="explorer"[^>]*>[^<]*<\/a>/g,'');
-  const toolsMenu='<div class="nav-dropdown" data-nav-group="tools"><button class="nav-dropdown-trigger" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="tools-menu"><span data-nav="tools">Tools</span><span class="nav-caret" aria-hidden="true"></span></button><div class="nav-dropdown-menu" id="tools-menu"><a href="https://explorer.alux.network/" data-nav="explorer" target="_blank" rel="noreferrer">Explorer</a></div></div>';
-  html=html.replace(/(<a\b[^>]*data-nav="blog"[^>]*>)/,toolsMenu+'\n        $1');
+  // Rebuild the shared More group after Roadmap.
+  html=html.replace(/\s*<div class="nav-dropdown" data-nav-group="(?:tools|more)">[\s\S]*?<\/div>\s*<\/div>/g,'');
+  html=html.replace(/\s*<a\b[^>]*data-nav="blog"[^>]*>[^<]*<\/a>/g,'');
+  const moreMenu='<div class="nav-dropdown" data-nav-group="more"><button class="nav-dropdown-trigger" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="more-menu"><span data-nav="more">More</span><span class="nav-caret" aria-hidden="true"></span></button><div class="nav-dropdown-menu" id="more-menu"><a href="https://explorer.alux.network/" data-nav="explorer" target="_blank" rel="noreferrer">Explorer</a><a href="/community" data-nav="community">Community</a><a href="https://x.com/alux_network/articles" data-nav="blog" target="_blank" rel="noreferrer">Blog</a><a href="/media" data-nav="media">Media</a></div></div>';
+  html=html.replace(/(<a\b[^>]*data-nav="roadmap"[^>]*>[^<]*<\/a>)/,'$1\n        '+moreMenu);
   html=html.replace(/(<[^>]+data-nav="([^"]+)"[^>]*>)[^<]*/g,(_,open,key)=>open+escape(chrome.nav[key]));
   const navPages={home:'home',vs:'vs',learnGlvm:'glvm',learnPcc:'parallelConcurrentComposable',learnAlux:'aluxVsOthers',team:'team',roadmap:'roadmap'};
   html=html.replace(/<a\b[^>]*data-nav="([^"]+)"[^>]*>/g,(tag,key)=>{
-   const active=navPages[key]===page;
+   const active=navPages[key]===page || ((key==='community'||key==='media')&&key===page);
    let classes=(tag.match(/\bclass="([^"]*)"/)?.[1]||'').split(/\s+/).filter(c=>c&&c!=='active-link');
    if(active)classes.push('active-link');
    tag=tag.replace(/\s+(?:class|aria-current)="[^"]*"/g,'');
@@ -160,7 +161,7 @@ for(const file of files){
    html=html.replace(/(<script\b[^>]*src="\/script\.js)/,'<script defer src="/'+name+'?v='+version+'"></script>\n$1');
   }
   html=html.replace(/<script\b(?: defer)? src="\/script\.js/g,'<script defer src="/script.js');
-  html=html.replace(/styles\.css\?v=[^"\s]+/g,'styles.css?v=20261103-locale-flow').replace(/script\.js\?v=[^"\s]+/g,'script.js?v=20261113-tools-menu').replace(/site-frame\.css\?v=[^"\s]+/g,'site-frame.css?v=20261130-navigation-spacing').replace(/home-hero-3d\.css\?v=[^"\s]+/g,'home-hero-3d.css?v=20261015-hero-spacing').replace(/roadmap\.css\?v=[^"\s]+/g,'roadmap.css?v=20261014-details');
+  html=html.replace(/styles\.css\?v=[^"\s]+/g,'styles.css?v=20261103-locale-flow').replace(/script\.js\?v=[^"\s]+/g,'script.js?v=20261212-market-priority').replace(/site-frame\.css\?v=[^"\s]+/g,'site-frame.css?v=20261212-market-priority').replace(/home-hero-3d\.css\?v=[^"\s]+/g,'home-hero-3d.css?v=20261015-hero-spacing').replace(/roadmap\.css\?v=[^"\s]+/g,'roadmap.css?v=20261014-details');
   html=html.replace(/home-mobile-nav\.css\?v=[^"\s]+/g,'home-mobile-nav.css?v=20261113-menu-toggle');
   if(page==='home'){
    html=html.replace(/\s*<link rel="preload"[^>]*data-home-media[^>]*>/g,'');
